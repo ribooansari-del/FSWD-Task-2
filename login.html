@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 | Login</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --teal-50: #f0fdfa; --teal-100: #ccfbf1; --teal-200: #99f6e4; --teal-300: #5eead4;
+            --teal-400: #2dd4bf; --teal-500: #14b8a6; --teal-600: #0d9488; --teal-700: #0f766e; --teal-800: #115e59;
+            --coral-400: #fb7185; --coral-500: #f43f5e;
+            --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0; --slate-300: #cbd5e1;
+            --slate-400: #94a3b8; --slate-500: #64748b; --slate-600: #475569; --slate-700: #334155; --slate-800: #1e293b; --slate-900: #0f172a;
+            --green-500: #22c55e; --green-100: #dcfce7;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--slate-50);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--slate-800);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.85) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 0.9rem 0;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--teal-700) !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand .dot { color: var(--coral-500); }
+        .nav-link {
+            font-weight: 500 !important;
+            color: var(--slate-600) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: var(--teal-50) !important;
+            color: var(--teal-700) !important;
+        }
+
+        /* Main */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 1rem 2rem;
+            background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 50%);
+        }
+
+        /* Card */
+        .auth-card {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+            max-width: 440px;
+            width: 100%;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            padding: 2.5rem 2rem 1.5rem;
+            text-align: center;
+        }
+        .auth-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--teal-100);
+            color: var(--teal-600);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .auth-header h2 {
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+        .auth-header p {
+            color: var(--slate-500);
+            font-size: 0.9rem;
+        }
+
+        .auth-body { padding: 0 2rem 2rem; }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--slate-600);
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1.5px solid var(--slate-200);
+            transition: all 0.2s ease;
+        }
+        .input-group:focus-within {
+            border-color: var(--teal-400);
+            box-shadow: 0 0 0 3px rgba(20,184,166,0.08);
+        }
+        .input-group-text {
+            background: var(--slate-50);
+            border: none;
+            color: var(--slate-400);
+            font-size: 0.9rem;
+        }
+        .form-control {
+            border: none;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.9rem;
+            background: white;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            background: white;
+        }
+        .form-control.is-invalid { background: #fff5f5; }
+        .form-control.is-valid { background: #f0fdfa; }
+        .invalid-feedback { font-size: 0.75rem; margin-top: 0.25rem; }
+
+        .toggle-password {
+            border: none !important;
+            background: var(--slate-50) !important;
+            color: var(--slate-400) !important;
+            cursor: pointer;
+            padding: 0 0.8rem !important;
+            transition: all 0.2s ease;
+        }
+        .toggle-password:hover { color: var(--slate-600) !important; }
+
+        .btn-submit {
+            background: var(--teal-600);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: var(--teal-700);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(13,148,136,0.3);
+            color: white;
+        }
+
+        .link-teal {
+            color: var(--teal-600);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .link-teal:hover { color: var(--teal-700); text-decoration: underline; }
+
+        .divider-text {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--slate-400);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 1.5rem 0;
+        }
+        .divider-text::before, .divider-text::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--slate-200);
+        }
+        .divider-text span { padding: 0 1rem; }
+
+        .social-btn {
+            border: 1.5px solid var(--slate-200);
+            background: white;
+            padding: 0.6rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            transition: all 0.2s ease;
+        }
+        .social-btn:hover {
+            background: var(--slate-50);
+            border-color: var(--slate-300);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border: none;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            background: var(--teal-600);
+            color: white;
+            border: none;
+            padding: 1.2rem 1.5rem;
+        }
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        .modal-header h5 {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .modal-success-icon {
+            font-size: 4.5rem;
+            color: var(--green-500);
+            animation: scaleIn 0.5s ease;
+            display: inline-block;
+        }
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-body {
+            padding: 2rem;
+        }
+        .modal-footer {
+            border: none;
+            padding: 0 2rem 2rem;
+            justify-content: center;
+        }
+
+        .footer {
+            background: white;
+            border-top: 1px solid var(--slate-200);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+        .footer a { color: var(--slate-500); text-decoration: none; font-size: 0.85rem; }
+        .footer a:hover { color: var(--teal-600); }
+
+        @media (max-width: 480px) {
+            .auth-header { padding: 2rem 1.5rem 1.2rem; }
+            .auth-body { padding: 0 1.5rem 1.5rem; }
+            .modal-body { padding: 1.5rem; }
+            .modal-footer { padding: 0 1.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Task 2<span class="dot">.</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-icon"><i class="bi bi-fingerprint"></i></div>
+                <h2>Welcome back</h2>
+                <p>Enter your credentials to access your account</p>
+            </div>
+            <div class="auth-body">
+                <form id="loginForm" novalidate>
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required minlength="6">
+                            <button class="btn toggle-password" type="button" data-target="loginPassword">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <div class="invalid-feedback">Minimum 6 characters required.</div>
+                        </div>
+                    </div>
+
+                    <!-- Remember & Forgot -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe" style="border-color:var(--slate-300);">
+                            <label class="form-check-label small text-muted" for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#" class="link-teal">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-submit mb-3">Sign in</button>
+
+                    <!-- Divider -->
+                    <div class="divider-text"><span>or</span></div>
+
+                    <!-- Social Login -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <button type="button" class="btn social-btn w-100"><i class="bi bi-google me-1"></i>Google</button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn social-btn w-100"><i class="bi bi-github me-1"></i>GitHub</button>
+                        </div>
+                    </div>
+
+                    <!-- Register Link -->
+                    <p class="text-center mb-0 small text-muted">
+                        No account? <a href="register.html" class="link-teal">Create one</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+<div class="modal fade" id="loginSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-check-circle-fill me-2"></i>Login Successful
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="modal-success-icon mb-3">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h5 class="fw-bold">Welcome Back!</h5>
+                <p class="text-muted mb-1" id="modalUserEmail">You have successfully signed in.</p>
+                <small class="text-muted">This is a frontend demo — no backend processing.</small>
+            </div>
+            <div class="modal-footer">
+                <a href="index.html" class="btn btn-submit" style="width:auto; padding:0.7rem 2rem;">
+                    <i class="bi bi-house-door me-2"></i>Go to Home Page
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <small class="text-muted">© 2026 Task 2. — <a href="index.html">Home</a> · <a href="login.html">Login</a> · <a href="register.html">Register</a></small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        console.log('%c🔐 Task 2 Login %cReady', 'font-size:1em;font-weight:bold;color:#0d9488;', 'color:#475569;');
+
+        // Password Toggle
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = document.getElementById(this.dataset.target);
+                const icon = this.querySelector('i');
+                if (input) {
+                    const isPassword = input.type === 'password';
+                    input.type = isPassword ? 'text' : 'password';
+                    icon.className = isPassword ? 'bi bi-eye-slash' : 'bi bi-eye';
+                }
+            });
+        });
+
+        // Login Form Validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+            
+            const email = document.getElementById('loginEmail');
+            const password = document.getElementById('loginPassword');
+            const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Email validation
+            if (!email.value || !emailRe.test(email.value)) {
+                email.classList.add('is-invalid');
+                valid = false;
+            } else {
+                email.classList.remove('is-invalid');
+                email.classList.add('is-valid');
+            }
+            
+            // Password validation
+            if (!password.value || password.value.length < 6) {
+                password.classList.add('is-invalid');
+                valid = false;
+            } else {
+                password.classList.remove('is-invalid');
+                password.classList.add('is-valid');
+            }
+
+            if (valid) {
+                // Update modal with user email
+                document.getElementById('modalUserEmail').textContent = 
+                    'Signed in as ' + email.value;
+                
+                // Show success modal
+                const loginModal = new bootstrap.Modal(document.getElementById('loginSuccessModal'));
+                loginModal.show();
+                
+                // Reset form when modal closes
+                document.getElementById('loginSuccessModal').addEventListener('hidden.bs.modal', function() {
+                    document.getElementById('loginForm').reset();
+                    document.querySelectorAll('.is-valid').forEach(el => el.classList.remove('is-valid'));
+                }, { once: true });
+                
+                console.log('✅ Login successful for: ' + email.value);
+            } else {
+                // Focus first error
+                const firstError = this.querySelector('.is-invalid');
+                if (firstError) firstError.focus();
+            }
+        });
+
+        // Clear validation on input
+        document.querySelectorAll('#loginForm input').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.classList.contains('is-invalid')) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

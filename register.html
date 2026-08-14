@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 | Register</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --teal-50: #f0fdfa; --teal-100: #ccfbf1; --teal-200: #99f6e4; --teal-300: #5eead4;
+            --teal-400: #2dd4bf; --teal-500: #14b8a6; --teal-600: #0d9488; --teal-700: #0f766e; --teal-800: #115e59;
+            --coral-400: #fb7185; --coral-500: #f43f5e; --coral-600: #e11d48;
+            --amber-500: #f59e0b;
+            --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0; --slate-300: #cbd5e1;
+            --slate-400: #94a3b8; --slate-500: #64748b; --slate-600: #475569; --slate-700: #334155; --slate-800: #1e293b; --slate-900: #0f172a;
+            --green-500: #22c55e; --green-100: #dcfce7;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--slate-50);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--slate-800);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.85) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 0.9rem 0;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--teal-700) !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand .dot { color: var(--coral-500); }
+        .nav-link {
+            font-weight: 500 !important;
+            color: var(--slate-600) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: var(--teal-50) !important;
+            color: var(--teal-700) !important;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 1rem 2rem;
+            background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 50%);
+        }
+
+        .auth-card {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            padding: 2.5rem 2rem 1.5rem;
+            text-align: center;
+        }
+        .auth-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--teal-100);
+            color: var(--teal-600);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .auth-header h2 {
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+        .auth-header p { color: var(--slate-500); font-size: 0.9rem; }
+
+        .auth-body { padding: 0 2rem 2rem; }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--slate-600);
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1.5px solid var(--slate-200);
+            transition: all 0.2s ease;
+        }
+        .input-group:focus-within {
+            border-color: var(--teal-400);
+            box-shadow: 0 0 0 3px rgba(20,184,166,0.08);
+        }
+        .input-group-text {
+            background: var(--slate-50);
+            border: none;
+            color: var(--slate-400);
+            font-size: 0.9rem;
+        }
+        .form-control {
+            border: none;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.9rem;
+            background: white;
+        }
+        .form-control:focus { box-shadow: none; background: white; }
+        .form-control.is-invalid { background: #fff5f5; }
+        .form-control.is-valid { background: #f0fdfa; }
+        .invalid-feedback { font-size: 0.75rem; margin-top: 0.25rem; }
+
+        .toggle-password {
+            border: none !important;
+            background: var(--slate-50) !important;
+            color: var(--slate-400) !important;
+            cursor: pointer;
+            padding: 0 0.8rem !important;
+        }
+        .toggle-password:hover { color: var(--slate-600) !important; }
+
+        .btn-submit {
+            background: var(--teal-600);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: var(--teal-700);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(13,148,136,0.3);
+            color: white;
+        }
+
+        .link-teal {
+            color: var(--teal-600);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .link-teal:hover { color: var(--teal-700); text-decoration: underline; }
+
+        .strength-bar {
+            height: 5px;
+            background: var(--slate-200);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .strength-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+        .weak { width: 33%; background: #ef4444; }
+        .medium { width: 66%; background: var(--amber-500); }
+        .strong { width: 100%; background: var(--green-500); }
+
+        .match-msg {
+            font-size: 0.78rem;
+            margin-top: 0.25rem;
+            display: none;
+            font-weight: 500;
+        }
+        .match-msg.show { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        #usernameFeedback { font-size: 0.78rem; margin-top: 0.25rem; font-weight: 500; }
+
+        .modal-content { border: none; border-radius: var(--radius-xl); overflow: hidden; }
+        .modal-header { background: var(--teal-600); color: white; border: none; }
+        .modal-header .btn-close { filter: brightness(0) invert(1); }
+        .modal-success-icon { font-size: 4rem; color: var(--green-500); animation: scaleIn 0.4s ease; }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        .footer {
+            background: white;
+            border-top: 1px solid var(--slate-200);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+        .footer a { color: var(--slate-500); text-decoration: none; font-size: 0.85rem; }
+        .footer a:hover { color: var(--teal-600); }
+
+        @media (max-width: 480px) {
+            .auth-header { padding: 2rem 1.5rem 1.2rem; }
+            .auth-body { padding: 0 1.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Task 2<span class="dot">.</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="register.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+                <h2>Create your account</h2>
+                <p>Join Task 2 — it's free and takes under a minute</p>
+            </div>
+            <div class="auth-body">
+                <form id="registerForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" id="fullName" placeholder="Areeba Ansari" required minlength="2">
+                            <div class="invalid-feedback">Enter your full name (min 2 characters).</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text">@</span>
+                            <input type="text" class="form-control" id="username" placeholder="areebaansari" required minlength="3">
+                            <div class="invalid-feedback">Username must be at least 3 characters.</div>
+                        </div>
+                        <div id="usernameFeedback"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="registerEmail" placeholder="you@example.com" required>
+                            <div class="invalid-feedback">Enter a valid email address.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-key"></i></span>
+                            <input type="password" class="form-control" id="registerPassword" placeholder="Min 8 characters" required minlength="8">
+                            <button class="btn toggle-password" type="button" data-target="registerPassword">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <div class="invalid-feedback">8+ chars, include number & special character.</div>
+                        </div>
+                        <div class="strength-bar d-none" id="strengthBarWrapper">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <small id="strengthText" class="form-text d-none"></small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter password" required>
+                            <button class="btn toggle-password" type="button" data-target="confirmPassword">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <div class="invalid-feedback">Passwords do not match.</div>
+                        </div>
+                        <div class="match-msg" id="passwordMatchSuccess" style="color:var(--green-500);">
+                            ✓ Passwords match!
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" required style="border-color:var(--slate-300);">
+                            <label class="form-check-label small text-muted" for="agreeTerms">
+                                I agree to the <a href="#" class="link-teal">Terms</a> and <a href="#" class="link-teal">Privacy Policy</a>
+                            </label>
+                            <div class="invalid-feedback">You must agree to continue.</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit mb-3">Create Account</button>
+
+                    <p class="text-center mb-0 small text-muted">
+                        Already have an account? <a href="login.html" class="link-teal">Sign in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">✓ Registration Complete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="modal-success-icon mb-3"><i class="bi bi-check-circle-fill"></i></div>
+                <h5 class="fw-bold">Account Created!</h5>
+                <p class="text-muted small">Your account has been created successfully.<br>This is a frontend demo — no backend processing.</p>
+            </div>
+            <div class="modal-footer justify-content-center border-0 pb-4">
+                <a href="index.html" class="btn btn-submit" style="width:auto; padding:0.7rem 2rem;">
+                    <i class="bi bi-house-door me-2"></i>Go to Home Page
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="footer">
+        <div class="container">
+            <small class="text-muted">© 2026 Task 2. — <a href="index.html">Home</a> · <a href="login.html">Login</a> · <a href="register.html">Register</a></small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        console.log('%c📝 Task 2 Register %cReady', 'font-size:1em;font-weight:bold;color:#0d9488;', 'color:#475569;');
+        console.log('%c🔍 Check console for AJAX simulation logs', 'color:#f59e0b;');
+
+        // Password Toggle
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = document.getElementById(this.dataset.target);
+                const icon = this.querySelector('i');
+                if (input) {
+                    const isPw = input.type === 'password';
+                    input.type = isPw ? 'text' : 'password';
+                    icon.className = isPw ? 'bi bi-eye-slash' : 'bi bi-eye';
+                }
+            });
+        });
+
+        // Password Strength
+        const regPw = document.getElementById('registerPassword');
+        const strengthWrap = document.getElementById('strengthBarWrapper');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+
+        regPw.addEventListener('input', function() {
+            const pw = this.value;
+            if (pw.length > 0) {
+                strengthWrap.classList.remove('d-none');
+                strengthText.classList.remove('d-none');
+                let s = 0;
+                if (pw.length >= 8) s++; if (pw.length >= 12) s++;
+                if (/[a-z]/.test(pw)) s++; if (/[A-Z]/.test(pw)) s++;
+                if (/[0-9]/.test(pw)) s++; if (/[^a-zA-Z0-9]/.test(pw)) s++;
+                strengthFill.className = 'strength-fill';
+                if (s <= 2) { strengthFill.classList.add('weak'); strengthText.textContent = 'Weak'; strengthText.style.color = '#ef4444'; }
+                else if (s <= 4) { strengthFill.classList.add('medium'); strengthText.textContent = 'Medium'; strengthText.style.color = '#f59e0b'; }
+                else { strengthFill.classList.add('strong'); strengthText.textContent = 'Strong!'; strengthText.style.color = '#22c55e'; }
+            } else {
+                strengthWrap.classList.add('d-none'); strengthText.classList.add('d-none');
+            }
+        });
+
+        // Password Match
+        const confirmPw = document.getElementById('confirmPassword');
+        const matchMsg = document.getElementById('passwordMatchSuccess');
+        confirmPw.addEventListener('input', function() {
+            const v = this.value;
+            if (v.length > 0) {
+                if (v === regPw.value) {
+                    this.classList.add('is-valid'); this.classList.remove('is-invalid');
+                    matchMsg.classList.add('show');
+                } else {
+                    this.classList.add('is-invalid'); this.classList.remove('is-valid');
+                    matchMsg.classList.remove('show');
+                }
+            } else {
+                this.classList.remove('is-valid', 'is-invalid'); matchMsg.classList.remove('show');
+            }
+        });
+
+        // AJAX Username
+        const unameInput = document.getElementById('username');
+        const unameFb = document.getElementById('usernameFeedback');
+        let timer;
+        unameInput.addEventListener('input', function() {
+            clearTimeout(timer);
+            const val = this.value.trim();
+            if (val.length < 3) { unameFb.textContent = ''; return; }
+            unameFb.textContent = '⏳ Checking…'; unameFb.style.color = '#f59e0b';
+            timer = setTimeout(() => {
+                console.log(`[AJAX] Checking: "${val}"`);
+                setTimeout(() => {
+                    const taken = ['admin','user','test','john','jane','demo','root'];
+                    const avail = !taken.includes(val.toLowerCase());
+                    unameFb.textContent = avail ? `✓ "${val}" is available!` : `✗ "${val}" is taken.`;
+                    unameFb.style.color = avail ? '#22c55e' : '#ef4444';
+                    if (avail) { unameInput.classList.add('is-valid'); unameInput.classList.remove('is-invalid'); }
+                    else { unameInput.classList.add('is-invalid'); unameInput.classList.remove('is-valid'); }
+                    console.log(`[AJAX Response] ${avail ? '✅ Available' : '❌ Taken'}`);
+                }, 700);
+            }, 450);
+        });
+
+        // Form Submit
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+            const fullName = document.getElementById('fullName');
+            const uname = document.getElementById('username');
+            const email = document.getElementById('registerEmail');
+            const pw = regPw;
+            const cpw = confirmPw;
+            const terms = document.getElementById('agreeTerms');
+            const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!fullName.value || fullName.value.trim().length < 2) { fullName.classList.add('is-invalid'); valid = false; }
+            else { fullName.classList.remove('is-invalid'); fullName.classList.add('is-valid'); }
+            
+            if (!uname.value || uname.value.trim().length < 3 || uname.classList.contains('is-invalid')) { uname.classList.add('is-invalid'); valid = false; }
+            else { uname.classList.remove('is-invalid'); uname.classList.add('is-valid'); }
+            
+            if (!email.value || !emailRe.test(email.value)) { email.classList.add('is-invalid'); valid = false; }
+            else { email.classList.remove('is-invalid'); email.classList.add('is-valid'); }
+            
+            if (!pw.value || pw.value.length < 8) { pw.classList.add('is-invalid'); valid = false; }
+            else { pw.classList.remove('is-invalid'); pw.classList.add('is-valid'); }
+            
+            if (!cpw.value || cpw.value !== pw.value) { cpw.classList.add('is-invalid'); valid = false; }
+            else { cpw.classList.remove('is-invalid'); cpw.classList.add('is-valid'); }
+            
+            if (!terms.checked) { terms.classList.add('is-invalid'); valid = false; }
+            else { terms.classList.remove('is-invalid'); }
+
+            if (valid) {
+                new bootstrap.Modal(document.getElementById('successModal')).show();
+                document.getElementById('successModal').addEventListener('hidden.bs.modal', () => {
+                    this.reset();
+                    document.querySelectorAll('.is-valid').forEach(el => el.classList.remove('is-valid'));
+                    strengthWrap.classList.add('d-none'); strengthText.classList.add('d-none');
+                    matchMsg.classList.remove('show'); unameFb.textContent = '';
+                }, { once: true });
+            } else {
+                this.querySelector('.is-invalid')?.focus();
+            }
+        });
+
+        document.querySelectorAll('#registerForm input').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.classList.contains('is-invalid')) this.classList.remove('is-invalid');
+            });
+        });
+    </script>
+</body>
+</html>

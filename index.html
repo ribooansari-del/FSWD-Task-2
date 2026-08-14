@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 | Interactive UI & Frontend Development</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --teal-50: #f0fdfa;
+            --teal-100: #ccfbf1;
+            --teal-200: #99f6e4;
+            --teal-300: #5eead4;
+            --teal-400: #2dd4bf;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --teal-700: #0f766e;
+            --teal-800: #115e59;
+            --teal-900: #134e4a;
+            --coral-50: #fff1f2;
+            --coral-100: #ffe4e6;
+            --coral-200: #fecdd3;
+            --coral-300: #fda4af;
+            --coral-400: #fb7185;
+            --coral-500: #f43f5e;
+            --coral-600: #e11d48;
+            --amber-50: #fffbeb;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--slate-50);
+            color: var(--slate-800);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.85) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 0.9rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--teal-700) !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand .dot {
+            color: var(--coral-500);
+        }
+        .nav-link {
+            font-weight: 500 !important;
+            color: var(--slate-600) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: var(--teal-50) !important;
+            color: var(--teal-700) !important;
+        }
+        .btn-nav {
+            background: var(--teal-600);
+            color: white !important;
+            border-radius: 50px;
+            padding: 0.55rem 1.5rem !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            transition: all 0.3s ease;
+        }
+        .btn-nav:hover {
+            background: var(--teal-700) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13,148,136,0.3);
+        }
+
+        /* Hero */
+        .hero-section {
+            padding: 7rem 0 4rem;
+            background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(20,184,166,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244,63,94,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--teal-100);
+            color: var(--teal-700);
+            padding: 0.45rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--teal-200);
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--slate-900);
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+        }
+        .hero-title span {
+            background: linear-gradient(135deg, var(--teal-600), var(--coral-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--slate-500);
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+        .btn-hero-primary {
+            background: var(--teal-600);
+            color: white;
+            border: none;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-hero-primary:hover {
+            background: var(--teal-700);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(13,148,136,0.3);
+            color: white;
+        }
+        .btn-hero-outline {
+            border: 2px solid var(--slate-300);
+            color: var(--slate-700);
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            background: white;
+        }
+        .btn-hero-outline:hover {
+            border-color: var(--teal-400);
+            color: var(--teal-700);
+            background: var(--teal-50);
+        }
+
+        /* Section Styles */
+        .section-badge {
+            display: inline-block;
+            background: var(--teal-100);
+            color: var(--teal-700);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .section-title {
+            font-weight: 800;
+            font-size: 2.3rem;
+            color: var(--slate-900);
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            color: var(--slate-500);
+            font-size: 1.05rem;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-500), var(--coral-400));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        .feature-card:hover {
+            border-color: var(--teal-200);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+        .feature-icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .icon-teal { background: var(--teal-100); color: var(--teal-600); }
+        .icon-coral { background: var(--coral-100); color: var(--coral-500); }
+        .icon-amber { background: var(--amber-50); color: var(--amber-500); }
+        .icon-slate { background: var(--slate-100); color: var(--slate-600); }
+        .feature-card h5 { font-weight: 700; font-size: 1.05rem; color: var(--slate-800); }
+        .feature-card p { color: var(--slate-500); font-size: 0.9rem; margin-bottom: 0; }
+
+        .step-tag {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+        }
+        .tag-teal { background: var(--teal-100); color: var(--teal-700); }
+        .tag-coral { background: var(--coral-100); color: var(--coral-600); }
+        .tag-amber { background: var(--amber-50); color: #b45309; }
+        .tag-slate { background: var(--slate-200); color: var(--slate-700); }
+
+        /* Steps Timeline */
+        .step-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--slate-200);
+        }
+        .step-row:last-child { border-bottom: none; }
+        .step-circle {
+            min-width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .step-content h5 { font-weight: 700; color: var(--slate-800); margin-bottom: 0.3rem; }
+        .step-content p { color: var(--slate-500); font-size: 0.9rem; margin: 0; }
+        .step-content .checks { font-size: 0.8rem; color: var(--teal-600); margin-top: 0.4rem; }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        .stat-item h3 {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--teal-700);
+            margin-bottom: 0.2rem;
+        }
+        .stat-item p {
+            color: var(--slate-500);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--teal-600), var(--teal-800));
+            border-radius: var(--radius-xl);
+            padding: 3.5rem 2rem;
+            text-align: center;
+            color: white;
+            margin: 3rem 0;
+        }
+        .cta-section h2 { font-weight: 800; font-size: 2rem; margin-bottom: 0.8rem; }
+        .cta-section p { opacity: 0.9; font-size: 1rem; margin-bottom: 2rem; }
+        .btn-cta {
+            background: white;
+            color: var(--teal-700);
+            border: none;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            color: var(--teal-800);
+        }
+        .btn-cta-outline {
+            border: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-cta-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-top: 1px solid var(--slate-200);
+            padding: 1.5rem 0;
+        }
+        .footer a {
+            color: var(--slate-500);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+        .footer a:hover { color: var(--teal-600); }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.3rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-section { padding: 5rem 0 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Task 2<span class="dot">.</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#steps">Steps</a></li>
+                </ul>
+                <div class="d-flex gap-2 align-items-center">
+                    <a href="login.html" class="nav-link">Log in</a>
+                    <a href="register.html" class="btn-nav nav-link">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container position-relative" style="z-index:1;">
+            <div class="hero-badge">✦ Task 2 — Interactive UI & Frontend Development</div>
+            <h1 class="hero-title">Crafted <span>Authentication</span><br>Experience</h1>
+            <p class="hero-subtitle">A polished, mobile-first auth system built with Bootstrap 5, custom CSS, JavaScript validation, and AJAX simulation — all wrapped in a clean modern aesthetic.</p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="login.html" class="btn-hero-primary">Try Login →</a>
+                <a href="register.html" class="btn-hero-outline">Create Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <div class="section-badge">What's Inside</div>
+                <h2 class="section-title">Every Requirement Covered</h2>
+                <p class="section-subtitle">Six core features implemented with attention to detail</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box icon-teal"><i class="bi bi-grid-3x3"></i></div>
+                        <h5>Bootstrap 5 Grid System</h5>
+                        <p>Responsive columns, breakpoints, navbar, cards, modals, and utility classes — all Bootstrap 5 native.</p>
+                        <span class="step-tag tag-teal">Step 1</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box icon-coral"><i class="bi bi-brush"></i></div>
+                        <h5>Custom Branding & Styling</h5>
+                        <p>Fresh teal-coral palette, Plus Jakarta Sans font, smooth scroll, hover micro-interactions.</p>
+                        <span class="step-tag tag-coral">Step 2</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box icon-amber"><i class="bi bi-shield-check"></i></div>
+                        <h5>Form Validation (JS)</h5>
+                        <p>Login & registration validation, real-time password match, strength indicator, show/hide toggle.</p>
+                        <span class="step-tag tag-amber">Step 3</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box icon-slate"><i class="bi bi-cloud-arrow-down"></i></div>
+                        <h5>AJAX Simulation</h5>
+                        <p>Username availability check via mock API with setTimeout. Debounced input, console logs.</p>
+                        <span class="step-tag tag-slate">Step 4</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box icon-teal"><i class="bi bi-eye"></i></div>
+                        <h5>Password Toggle</h5>
+                        <p>Show/hide password on both forms with animated eye icon. Smooth icon transition.</p>
+                        <span class="step-tag tag-teal">Step 3</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box icon-coral"><i class="bi bi-stars"></i></div>
+                        <h5>Animations & Polish</h5>
+                        <p>Card hover effects, slide-up forms, modal scale-in, gradient transitions, subtle micro-animations.</p>
+                        <span class="step-tag tag-coral">Bonus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS -->
+    <section id="steps" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <div class="section-badge">Implementation</div>
+                <h2 class="section-title">How It Was Built</h2>
+                <p class="section-subtitle">Step-by-step breakdown of the development process</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="step-row">
+                        <div class="step-circle">1</div>
+                        <div class="step-content">
+                            <h5>Bootstrap 5 Mastery</h5>
+                            <p>Set up the grid system with responsive breakpoints. Integrated Navbar, Cards, Modals, Buttons, and Forms. Used responsive utilities like d-none, d-md-block for conditional rendering.</p>
+                            <div class="checks">✅ Grid • Navbar • Cards • Modal • Buttons • Responsive Utils</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-circle">2</div>
+                        <div class="step-content">
+                            <h5>Custom Styling</h5>
+                            <p>Created a fresh teal-coral color palette with CSS custom properties. Imported Plus Jakarta Sans from Google Fonts. Added smooth scrolling and hover effects across all interactive elements.</p>
+                            <div class="checks">✅ Color Palette • Google Fonts • Smooth Scroll • Hover Effects</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-circle">3</div>
+                        <div class="step-content">
+                            <h5>Form Handling with JavaScript</h5>
+                            <p>Built comprehensive validation for login (email format, password length) and registration (all fields). Implemented real-time password match checking, strength indicator, and show/hide toggle.</p>
+                            <div class="checks">✅ Login Validation • Registration • Password Match • Toggle</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-circle">4</div>
+                        <div class="step-content">
+                            <h5>AJAX Basics</h5>
+                            <p>Simulated username availability check with a mock API using setTimeout. Implemented debouncing for efficient input handling. Console logs demonstrate the AJAX workflow.</p>
+                            <div class="checks">✅ Mock API • setTimeout • Debouncing • Console Logs</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-circle">5</div>
+                        <div class="step-content">
+                            <h5>Project Assembly</h5>
+                            <p>Created three separate pages (Home, Login, Register). Built reusable Navbar and Footer components. Ensured full mobile-first responsiveness across all breakpoints.</p>
+                            <div class="checks">✅ 3 Pages • Reusable Components • Mobile-First • GitHub Ready</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-4">
+        <div class="container">
+            <div class="stats-bar">
+                <div class="row g-3 text-center">
+                    <div class="col-6 col-md-3"><div class="stat-item"><h3>3</h3><p>Pages Built</p></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-item"><h3>12+</h3><p>Validation Rules</p></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-item"><h3>100%</h3><p>Responsive</p></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-item"><h3>6</h3><p>Animations</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Ready to explore?</h2>
+                <p>Test the login and registration pages with full validation, AJAX simulation, and smooth animations.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="login.html" class="btn-cta">Go to Login</a>
+                    <a href="register.html" class="btn-cta-outline">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <span class="fw-bold" style="color:var(--teal-700);">Task 2.</span>
+                    <small class="text-muted ms-2">© 2026 — Task 2 Internship Demo</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="index.html" class="me-3">Home</a>
+                    <a href="login.html" class="me-3">Login</a>
+                    <a href="register.html">Register</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        console.log('%c🌿 Task 2 Home %cReady', 'font-size:1.1em;font-weight:bold;color:#0d9488;', 'color:#475569;');
+    </script>
+</body>
+</html>
